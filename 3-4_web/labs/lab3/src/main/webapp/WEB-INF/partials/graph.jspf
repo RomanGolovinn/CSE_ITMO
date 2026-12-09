@@ -1,0 +1,22 @@
+<%@ page pageEncoding="UTF-8" %>
+<section class="coordinate-section">
+    <h2>Область попадания</h2>
+    <div class="canvas-container">
+        <canvas id="coordinateCanvas" width="680" height="500"
+                data-controller="<%= base %>/controller"
+                data-radius="<%= selectedRadius == null ? "" : Html.number(selectedRadius) %>"
+                aria-label="Круг в первой четверти, треугольник во второй, прямоугольник в четвёртой. Для ввода с клавиатуры используйте форму.">
+            Для просмотра графика нужен браузер с поддержкой Canvas. Используйте форму для проверки точки.
+        </canvas>
+    </div>
+    <p id="graphMessage" class="form-message" role="status" aria-live="polite"></p>
+    <p class="hint">Выберите R и нажмите на график. Зелёный — попадание, красный — промах.
+        Показаны проверки только для выбранного R; все результаты остаются в истории.</p>
+    <div id="pointHistory" hidden>
+        <% for (PointResult point : history) { %>
+        <span data-x="<%= Html.number(point.getX()) %>" data-y="<%= Html.number(point.getY()) %>"
+              data-r="<%= Html.number(point.getR()) %>" data-hit="<%= point.isHit() %>"
+              data-checked-at="<%= Html.date(point.getCheckedAt()) %>"></span>
+        <% } %>
+    </div>
+</section>

@@ -1,0 +1,116 @@
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Лабораторная №3 · Вариант 2854</title>
+    <link rel="stylesheet" href="/lab3/css/style.css">
+    <script src="/lab3/js/script.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+    <h1>Лабораторная работа №3</h1>
+    <p>ФИО: <strong>Головин Роман</strong> · Группа: <strong>P3216</strong> · Вариант: <strong>2854</strong></p>
+</header>
+<main>
+    
+<section>
+    <h2>Область попадания</h2>
+    <canvas id="coordinateCanvas" width="500" height="500"
+            data-controller="/lab3/controller"
+            data-radius=""
+            aria-label="Круг в первой четверти, треугольник во второй, прямоугольник в четвёртой. Для ввода с клавиатуры используйте форму.">
+        Для просмотра графика нужен браузер с поддержкой Canvas. Используйте форму для проверки точки.
+    </canvas>
+    <p id="graphMessage" class="form-message" role="status" aria-live="polite"></p>
+    <p class="hint">Выберите R и нажмите на график. Зелёный — попадание, красный — промах.
+        Показаны проверки только для выбранного R; все результаты остаются в истории.</p>
+    <div id="pointHistory" hidden>
+        
+    </div>
+</section>
+    <section>
+        <h2>Проверка точки</h2>
+        <noscript><p class="error">Для выбора радиуса и интерактивного графика включите JavaScript.</p></noscript>
+        <form id="pointForm" action="/lab3/controller" method="get" novalidate>
+            <input type="hidden" name="source" value="form">
+            <div class="form-row">
+                <label for="x">X:</label>
+                <input id="x" name="x" type="text" inputmode="decimal" maxlength="32"
+                       placeholder="от −5 до 3 включительно" aria-describedby="xError" autocomplete="off">
+                <small id="xError" class="field-error" aria-live="polite"></small>
+            </div>
+            <fieldset>
+                <legend>Y (одно или несколько значений)</legend>
+                <div class="choice-group">
+                    
+                    <label><input type="checkbox" name="y" value="-4"> -4</label>
+                    
+                    <label><input type="checkbox" name="y" value="-3"> -3</label>
+                    
+                    <label><input type="checkbox" name="y" value="-2"> -2</label>
+                    
+                    <label><input type="checkbox" name="y" value="-1"> -1</label>
+                    
+                    <label><input type="checkbox" name="y" value="0"> 0</label>
+                    
+                    <label><input type="checkbox" name="y" value="1"> 1</label>
+                    
+                    <label><input type="checkbox" name="y" value="2"> 2</label>
+                    
+                    <label><input type="checkbox" name="y" value="3"> 3</label>
+                    
+                    <label><input type="checkbox" name="y" value="4"> 4</label>
+                    
+                </div>
+                <small id="yError" class="field-error" aria-live="polite"></small>
+            </fieldset>
+            <fieldset>
+                <legend>Радиус R</legend>
+                <input type="hidden" id="r" name="r" value="">
+                <div class="choice-group">
+                    
+                    <button type="button" class="radius-button" data-radius="1"
+                            aria-pressed="false">1</button>
+                    
+                    <button type="button" class="radius-button" data-radius="2"
+                            aria-pressed="false">2</button>
+                    
+                    <button type="button" class="radius-button" data-radius="3"
+                            aria-pressed="false">3</button>
+                    
+                    <button type="button" class="radius-button" data-radius="4"
+                            aria-pressed="false">4</button>
+                    
+                    <button type="button" class="radius-button" data-radius="5"
+                            aria-pressed="false">5</button>
+                    
+                </div>
+                <small id="rError" class="field-error" aria-live="polite"></small>
+            </fieldset>
+            <button type="submit">Проверить точку</button>
+            <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+    </section>
+    <section>
+        <h2>История проверок в HTTP-сессии</h2>
+        
+        
+<div class="table-container">
+    <table id="resultsTable">
+        <thead><tr><th>X</th><th>Y</th><th>R</th><th>Результат</th><th>Время сервера</th></tr></thead>
+        <tbody>
+        
+        <tr class="empty-row"><td colspan="5">История проверок пуста.</td></tr>
+        
+        </tbody>
+    </table>
+</div>
+    </section>
+</main>
+<footer>Веб-программирование · Сервлеты и JSP · MVC</footer>
+</body>
+</html>

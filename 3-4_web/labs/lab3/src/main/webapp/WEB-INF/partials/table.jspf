@@ -1,0 +1,18 @@
+<%@ page pageEncoding="UTF-8" %>
+<div class="table-container">
+    <table id="resultsTable">
+        <thead><tr><th>X</th><th>Y</th><th>R</th><th>Результат</th><th>Время сервера</th></tr></thead>
+        <tbody id="resultsBody">
+        <% if (tablePoints.isEmpty()) { %>
+        <tr class="empty-row"><td colspan="5">История проверок пуста.</td></tr>
+        <% } for (PointResult point : tablePoints) { %>
+        <tr class="point-row">
+            <td><%= Html.number(point.getX()) %></td><td><%= Html.number(point.getY()) %></td>
+            <td><%= Html.number(point.getR()) %></td>
+            <td class="<%= point.isHit() ? "result-hit" : "result-miss" %>"><%= point.isHit() ? "Попадание" : "Промах" %></td>
+            <td><%= Html.date(point.getCheckedAt()) %></td>
+        </tr>
+        <% } %>
+        </tbody>
+    </table>
+</div>

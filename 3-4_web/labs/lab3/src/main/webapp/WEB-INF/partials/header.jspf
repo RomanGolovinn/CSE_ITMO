@@ -1,0 +1,11 @@
+<%@ page pageEncoding="UTF-8" %>
+<header class="header">
+    <h1>Лабораторная работа №3</h1>
+    <p class="student-info">
+        ФИО: <span>Головин Роман</span>
+        &nbsp; | &nbsp;
+        Группа: <span>P3216</span>
+        &nbsp; | &nbsp;
+        Вариант: <span>2854</span>
+    </p>
+</header>

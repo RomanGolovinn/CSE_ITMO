@@ -1,0 +1,7 @@
+<%@ page pageEncoding="UTF-8" import="java.util.List,ru.itmo.lab3.model.PointResult,ru.itmo.lab3.view.Html" %>
+<%
+    String base = Html.escape(request.getContextPath());
+    List<PointResult> history = (List<PointResult>) request.getAttribute("history");
+    if (history == null) history = List.of();
+    Double selectedRadius = (Double) request.getAttribute("selectedRadius");
+%>

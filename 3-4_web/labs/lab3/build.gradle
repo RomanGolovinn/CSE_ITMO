@@ -1,0 +1,36 @@
+plugins {
+    id 'war'
+}
+
+group = 'ru.itmo'
+version = '1.0'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly 'jakarta.platform:jakarta.jakartaee-api:10.0.0'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+
+tasks.register('modelTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'ru.itmo.lab3.ModelTest'
+}
+
+check.dependsOn modelTest
+
+tasks.named('test') {
+    dependsOn modelTest
+    failOnNoDiscoveredTests = false
+}
+
+war {
+    archiveFileName = 'lab3.war'
+}

@@ -1,0 +1,107 @@
+=========================================================================
+
+  JBoss Bootstrap Environment
+
+  JBOSS_HOME: /home/roman/Applications/wildfly/wildfly-35.0.1.Final
+
+  JAVA: /usr/lib/jvm/java-21-openjdk/bin/java
+
+  JAVA_OPTS:  -Djdk.serialFilter="maxbytes=10485760;maxdepth=128;maxarray=100000;maxrefs=300000" -Xms64m -Xmx512m -Djava.net.preferIPv4Stack=true -Djboss.modules.system.pkgs=org.jboss.byteman -Djava.awt.headless=true  --add-exports=java.desktop/sun.awt=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.ldap=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.url.ldap=ALL-UNNAMED --add-exports=java.naming/com.sun.jndi.url.ldaps=ALL-UNNAMED --add-exports=jdk.naming.dns/com.sun.jndi.dns=ALL-UNNAMED --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.lang.invoke=ALL-UNNAMED --add-opens=java.base/java.lang.reflect=ALL-UNNAMED --add-opens=java.base/java.io=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.security=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.management/javax.management=ALL-UNNAMED --add-opens=java.naming/javax.naming=ALL-UNNAMED -Djava.security.manager=allow
+
+=========================================================================
+
+[0m22:37:56,241 INFO  [org.jboss.modules] (main) JBoss Modules version 2.1.6.Final
+[0m[0m22:37:56,713 INFO  [org.jboss.msc] (main) JBoss MSC version 1.5.5.Final
+[0m[0m22:37:56,717 INFO  [org.jboss.threads] (main) JBoss Threads version 2.4.0.Final
+[0m[0m22:37:56,804 INFO  [org.jboss.as] (MSC service thread 1-2) WFLYSRV0049: WildFly 35.0.1.Final (WildFly Core 27.0.1.Final) starting
+[0m[0m22:37:57,318 INFO  [org.wildfly.security] (Controller Boot Thread) ELY00001: WildFly Elytron version 2.6.0.Final
+[0m[0m22:37:57,677 INFO  [org.jboss.as.repository] (ServerService Thread Pool -- 10) WFLYDR0001: Content added at location /home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/data/content/10/ad433a283ead04d2d623ad77b08f05c76337df/content
+[0m[0m22:37:57,725 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0039: Creating http management service using socket-binding (management-http)
+[0m[0m22:37:57,741 INFO  [org.xnio] (MSC service thread 1-4) XNIO version 3.8.16.Final
+[0m[0m22:37:57,752 INFO  [org.wildfly.extension.elytron.oidc._private] (ServerService Thread Pool -- 53) WFLYOIDC0001: Activating WildFly Elytron OIDC Subsystem
+[0m[0m22:37:57,753 INFO  [org.xnio.nio] (MSC service thread 1-4) XNIO NIO Implementation Version 3.8.16.Final
+[0m[0m22:37:57,755 INFO  [org.jboss.as.clustering.infinispan] (ServerService Thread Pool -- 55) WFLYCLINF0001: Activating Infinispan subsystem.
+[0m[33m22:37:57,760 WARN  [org.jboss.as.txn] (ServerService Thread Pool -- 74) WFLYTX0013: The node-identifier attribute on the /subsystem=transactions is set to the default value. This is a danger for environments running multiple servers. Please make sure the attribute value is unique.
+[0m[0m22:37:57,760 INFO  [org.wildfly.extension.microprofile.config.smallrye] (ServerService Thread Pool -- 65) WFLYCONF0001: Activating MicroProfile Config Subsystem
+[0m[0m22:37:57,760 INFO  [org.wildfly.extension.health] (ServerService Thread Pool -- 54) WFLYHEALTH0001: Activating Base Health Subsystem
+[0m[0m22:37:57,761 INFO  [org.wildfly.extension.microprofile.jwt.smallrye] (ServerService Thread Pool -- 66) WFLYJWT0001: Activating MicroProfile JWT Subsystem
+[0m[0m22:37:57,762 INFO  [org.jboss.as.jaxrs] (ServerService Thread Pool -- 57) WFLYRS0016: RESTEasy version 6.2.11.Final
+[0m[0m22:37:57,766 INFO  [org.jboss.as.jsf] (ServerService Thread Pool -- 62) WFLYJSF0007: Activated the following Jakarta Server Faces Implementations: [main]
+[0m[0m22:37:57,767 INFO  [org.jboss.as.webservices] (ServerService Thread Pool -- 76) WFLYWS0002: Activating WebServices Extension
+[0m[0m22:37:57,768 INFO  [org.jboss.as.naming] (ServerService Thread Pool -- 67) WFLYNAM0001: Activating Naming Subsystem
+[0m[0m22:37:57,773 INFO  [org.jboss.as.connector] (MSC service thread 1-1) WFLYJCA0009: Starting Jakarta Connectors Subsystem (WildFly/IronJacamar 3.0.10.Final)
+[0m[0m22:37:57,774 INFO  [org.wildfly.extension.metrics] (ServerService Thread Pool -- 64) WFLYMETRICS0001: Activating Base Metrics Subsystem
+[0m[0m22:37:57,784 INFO  [org.wildfly.extension.io] (ServerService Thread Pool -- 56) WFLYIO001: Worker 'default' has auto-configured to 32 IO threads with 256 max task threads based on your 16 available processors
+[0m[0m22:37:57,790 INFO  [org.jboss.as.connector.subsystems.datasources] (ServerService Thread Pool -- 44) WFLYJCA0004: Deploying JDBC-compliant driver class org.h2.Driver (version 2.2)
+[0m[0m22:37:57,791 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-3) WFLYSRV0027: Starting deployment of "lab3.war" (runtime-name: "lab3.war")
+[0m[0m22:37:57,794 INFO  [org.jboss.as.connector.deployers.jdbc] (MSC service thread 1-3) WFLYJCA0018: Started Driver service with driver-name = h2
+[0m[0m22:37:57,796 INFO  [org.wildfly.extension.undertow] (MSC service thread 1-7) WFLYUT0003: Undertow 2.3.18.Final starting
+[0m[0m22:37:57,797 INFO  [org.jboss.as.naming] (MSC service thread 1-5) WFLYNAM0003: Starting Naming Service
+[0m[0m22:37:57,798 INFO  [org.jboss.as.mail.extension] (MSC service thread 1-7) WFLYMAIL0001: Bound mail session [java:jboss/mail/Default]
+[0m[33m22:37:57,814 WARN  [org.wildfly.extension.elytron] (MSC service thread 1-6) WFLYELY00023: KeyStore file '/home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/configuration/application.keystore' does not exist. Used blank.
+[0m[0m22:37:57,815 INFO  [org.jboss.remoting] (MSC service thread 1-2) JBoss Remoting version 5.0.30.Final
+[0m[33m22:37:57,821 WARN  [org.wildfly.extension.elytron] (MSC service thread 1-2) WFLYELY01084: KeyStore /home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/configuration/application.keystore not found, it will be auto-generated on first use with a self-signed certificate for host localhost
+[0m[0m22:37:57,821 INFO  [org.jboss.as.ejb3] (MSC service thread 1-6) WFLYEJB0481: Strict pool slsb-strict-max-pool is using a max instance size of 64 (per class), which is derived from thread worker pool sizing.
+[0m[0m22:37:57,821 INFO  [org.jboss.as.ejb3] (MSC service thread 1-4) WFLYEJB0482: Strict pool mdb-strict-max-pool is using a max instance size of 64 (per class), which is derived from the number of CPUs on this host.
+[0m[0m22:37:57,821 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 75) WFLYUT0014: Creating file handler for path '/home/roman/Applications/wildfly/wildfly-35.0.1.Final/welcome-content' with options [directory-listing: 'false', follow-symlink: 'false', case-sensitive: 'true', safe-symlink-paths: '[]']
+[0m[0m22:37:57,868 INFO  [org.wildfly.extension.undertow] (MSC service thread 1-5) WFLYUT0012: Started server default-server.
+[0m[0m22:37:57,869 INFO  [org.wildfly.extension.undertow] (MSC service thread 1-5) Queuing requests.
+[0m[0m22:37:57,869 INFO  [org.wildfly.extension.undertow] (MSC service thread 1-5) WFLYUT0018: Host default-host starting
+[0m[0m22:37:57,894 INFO  [org.wildfly.extension.undertow] (MSC service thread 1-6) WFLYUT0006: Undertow HTTP listener default listening on 127.0.0.1:8080
+[0m[0m22:37:57,898 INFO  [org.jboss.as.ejb3] (MSC service thread 1-2) WFLYEJB0493: Jakarta Enterprise Beans subsystem suspension complete
+[0m[0m22:37:57,912 INFO  [org.jboss.as.server.deployment.scanner] (MSC service thread 1-1) WFLYDS0013: Started FileSystemDeploymentService for directory /home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/deployments
+[0m[0m22:37:57,933 INFO  [org.jboss.as.connector.subsystems.datasources] (MSC service thread 1-8) WFLYJCA0001: Bound data source [java:jboss/datasources/ExampleDS]
+[0m[0m22:37:57,946 INFO  [org.wildfly.extension.undertow] (MSC service thread 1-4) WFLYUT0006: Undertow HTTPS listener https listening on 127.0.0.1:8443
+[0m[0m22:37:58,003 INFO  [org.jboss.ws.common.management] (MSC service thread 1-5) JBWS022052: Starting JBossWS 7.3.1.Final (Apache CXF 4.0.6) 
+[0m[0m22:37:58,651 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 78) WFLYUT0021: Registered web context: '/lab3' for server 'default-server'
+[0m[0m22:37:58,726 INFO  [org.jboss.as.server] (ServerService Thread Pool -- 45) WFLYSRV0010: Deployed "lab3.war" (runtime-name : "lab3.war")
+[0m[0m22:37:58,759 INFO  [org.jboss.as.server] (Controller Boot Thread) WFLYSRV0212: Resuming server
+[0m[0m22:37:58,764 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0060: Http management interface listening on http://127.0.0.1:9990/management
+[0m[0m22:37:58,764 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0051: Admin console listening on http://127.0.0.1:9990
+[0m[0m22:37:58,766 INFO  [org.jboss.as] (Controller Boot Thread) WFLYSRV0025: WildFly 35.0.1.Final (WildFly Core 27.0.1.Final) started in 2838ms - Started 405 of 612 services (328 services are lazy, passive or on-demand) - Server configuration file in use: standalone.xml - Minimum feature stability level: community
+[0m[0m22:47:59,276 INFO  [org.jboss.as.repository] (DeploymentScanner-threads - 2) WFLYDR0001: Content added at location /home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/data/content/86/f0748ca10eb892083a176df56841b178d96669/content
+[0m[0m22:47:59,291 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 78) WFLYUT0022: Unregistered web context: '/lab3' from server 'default-server'
+[0m[0m22:47:59,338 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-2) WFLYSRV0028: Stopped deployment lab3.war (runtime-name: lab3.war) in 54ms
+[0m[0m22:47:59,350 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-5) WFLYSRV0027: Starting deployment of "lab3.war" (runtime-name: "lab3.war")
+[0m[0m22:47:59,461 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 85) WFLYUT0021: Registered web context: '/lab3' for server 'default-server'
+[0m[0m22:47:59,515 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) WFLYSRV0016: Replaced deployment "lab3.war" with deployment "lab3.war"
+[0m[0m22:47:59,519 INFO  [org.jboss.as.repository] (DeploymentScanner-threads - 2) WFLYDR0002: Content removed from location /home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/data/content/10/ad433a283ead04d2d623ad77b08f05c76337df/content
+[0m[0m22:51:14,633 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 85) WFLYUT0022: Unregistered web context: '/lab3' from server 'default-server'
+[0m[0m22:51:14,642 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-6) WFLYSRV0028: Stopped deployment lab3.war (runtime-name: lab3.war) in 9ms
+[0m[0m22:51:14,644 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-4) WFLYSRV0027: Starting deployment of "lab3.war" (runtime-name: "lab3.war")
+[0m[0m22:51:14,781 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 87) WFLYUT0021: Registered web context: '/lab3' for server 'default-server'
+[0m[0m22:51:14,803 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 2) WFLYSRV0016: Replaced deployment "lab3.war" with deployment "lab3.war"
+[0m[0m22:52:14,853 INFO  [org.jboss.as.repository] (DeploymentScanner-threads - 1) WFLYDR0001: Content added at location /home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/data/content/24/cbf9fb770652a7f39530f59940a1ff8293f0a0/content
+[0m[0m22:52:14,855 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 87) WFLYUT0022: Unregistered web context: '/lab3' from server 'default-server'
+[0m[0m22:52:14,864 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-8) WFLYSRV0028: Stopped deployment lab3.war (runtime-name: lab3.war) in 9ms
+[0m[0m22:52:14,865 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-1) WFLYSRV0027: Starting deployment of "lab3.war" (runtime-name: "lab3.war")
+[0m[0m22:52:15,000 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 91) WFLYUT0021: Registered web context: '/lab3' for server 'default-server'
+[0m[0m22:52:15,020 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 1) WFLYSRV0016: Replaced deployment "lab3.war" with deployment "lab3.war"
+[0m[0m22:52:15,021 INFO  [org.jboss.as.repository] (DeploymentScanner-threads - 1) WFLYDR0002: Content removed from location /home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/data/content/86/f0748ca10eb892083a176df56841b178d96669/content
+[0m[0m22:52:35,040 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 91) WFLYUT0022: Unregistered web context: '/lab3' from server 'default-server'
+[0m[0m22:52:35,049 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-3) WFLYSRV0028: Stopped deployment lab3.war (runtime-name: lab3.war) in 10ms
+[0m[0m22:52:35,051 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-8) WFLYSRV0027: Starting deployment of "lab3.war" (runtime-name: "lab3.war")
+[0m[0m22:52:35,194 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 93) WFLYUT0021: Registered web context: '/lab3' for server 'default-server'
+[0m[0m22:52:35,215 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 1) WFLYSRV0016: Replaced deployment "lab3.war" with deployment "lab3.war"
+[0m[0m00:15:54,503 INFO  [org.jboss.as.repository] (DeploymentScanner-threads - 1) WFLYDR0001: Content added at location /home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/data/content/df/e7141b6f089ff239aeccc510bb050a85ba38d4/content
+[0m[0m00:15:54,524 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 95) WFLYUT0022: Unregistered web context: '/lab3' from server 'default-server'
+[0m[0m00:15:54,537 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-8) WFLYSRV0028: Stopped deployment lab3.war (runtime-name: lab3.war) in 15ms
+[0m[0m00:15:54,540 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-6) WFLYSRV0027: Starting deployment of "lab3.war" (runtime-name: "lab3.war")
+[0m[0m00:15:54,653 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 95) WFLYUT0021: Registered web context: '/lab3' for server 'default-server'
+[0m[0m00:15:54,672 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 1) WFLYSRV0016: Replaced deployment "lab3.war" with deployment "lab3.war"
+[0m[0m00:15:54,673 INFO  [org.jboss.as.repository] (DeploymentScanner-threads - 1) WFLYDR0002: Content removed from location /home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/data/content/24/cbf9fb770652a7f39530f59940a1ff8293f0a0/content
+[0m[0m16:08:18,874 INFO  [org.jboss.as.repository] (DeploymentScanner-threads - 1) WFLYDR0001: Content added at location /home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/data/content/44/dcb6666ea025405e349400b8588eabf6b0f0dc/content
+[0m[0m16:08:18,880 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 95) WFLYUT0022: Unregistered web context: '/lab3' from server 'default-server'
+[0m[0m16:08:18,894 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-2) WFLYSRV0028: Stopped deployment lab3.war (runtime-name: lab3.war) in 16ms
+[0m[0m16:08:18,896 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-2) WFLYSRV0027: Starting deployment of "lab3.war" (runtime-name: "lab3.war")
+[0m[0m16:08:19,051 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 99) WFLYUT0021: Registered web context: '/lab3' for server 'default-server'
+[0m[0m16:08:19,076 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 1) WFLYSRV0016: Replaced deployment "lab3.war" with deployment "lab3.war"
+[0m[0m16:08:19,077 INFO  [org.jboss.as.repository] (DeploymentScanner-threads - 1) WFLYDR0002: Content removed from location /home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/data/content/df/e7141b6f089ff239aeccc510bb050a85ba38d4/content
+[0m[0m16:18:59,259 INFO  [org.jboss.as.repository] (DeploymentScanner-threads - 1) WFLYDR0001: Content added at location /home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/data/content/3c/1583017492f5856c3de28fc1948a228ed8ca29/content
+[0m[0m16:18:59,262 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 99) WFLYUT0022: Unregistered web context: '/lab3' from server 'default-server'
+[0m[0m16:18:59,271 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-8) WFLYSRV0028: Stopped deployment lab3.war (runtime-name: lab3.war) in 9ms
+[0m[0m16:18:59,272 INFO  [org.jboss.as.server.deployment] (MSC service thread 1-5) WFLYSRV0027: Starting deployment of "lab3.war" (runtime-name: "lab3.war")
+[0m[0m16:18:59,413 INFO  [org.wildfly.extension.undertow] (ServerService Thread Pool -- 100) WFLYUT0021: Registered web context: '/lab3' for server 'default-server'
+[0m[0m16:18:59,442 INFO  [org.jboss.as.server] (DeploymentScanner-threads - 1) WFLYSRV0016: Replaced deployment "lab3.war" with deployment "lab3.war"
+[0m[0m16:18:59,443 INFO  [org.jboss.as.repository] (DeploymentScanner-threads - 1) WFLYDR0002: Content removed from location /home/roman/Applications/wildfly/wildfly-35.0.1.Final/standalone/data/content/44/dcb6666ea025405e349400b8588eabf6b0f0dc/content
+[0m
