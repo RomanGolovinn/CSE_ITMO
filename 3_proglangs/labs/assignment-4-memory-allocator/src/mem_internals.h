@@ -6,6 +6,7 @@
 #include <stddef.h>
 
 #define REGION_MIN_SIZE (2 * 4096)
+#define BLOCK_ALIGN 16
 
 struct region { void* addr; size_t size; bool extends; };
 static const struct region REGION_INVALID = {0};
@@ -19,7 +20,7 @@ struct block_header {
   struct block_header*    next;
   block_capacity capacity;
   bool           is_free;
-  uint8_t        contents[];
+  _Alignas(BLOCK_ALIGN) uint8_t contents[];
 };
 
 inline block_size size_from_capacity( block_capacity cap ) { return (block_size) {cap.bytes + offsetof( struct block_header, contents ) }; }
