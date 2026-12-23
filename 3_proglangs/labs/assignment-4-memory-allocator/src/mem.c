@@ -119,15 +119,43 @@ static bool try_merge_with_next( struct block_header* block ) {
   return true;
 }
 
+static void merge_free_neighbors(struct block_header* block) {
+  while (try_merge_with_next(block)) {
+  }
+}
+
 struct block_search_result {
   enum {BSR_FOUND_GOOD_BLOCK, BSR_REACHED_END_NOT_FOUND, BSR_CORRUPTED} type;
   struct block_header* block;
 };
 
-static struct block_search_result find_good_or_last  ( struct block_header* restrict block, size_t sz )    {
+static struct block_search_result find_good_or_last(struct block_header* restrict block, size_t sz) {
+  if (block == NULL) return (struct block_search_result) {BSR_CORRUPTED, NULL};
+
+  for (;;) {
+    if (block->is_free) {
+      merge_free_neighbors(block);
+      if (block_is_big_enough(sz, block)) {
+        return (struct block_search_result) {BSR_FOUND_GOOD_BLOCK, block};
+      }
+    }
+    if (block->next == NULL) {
+      return (struct block_search_result) {BSR_REACHED_END_NOT_FOUND, block};
+    }
+    block = block->next;
+  }
 }
 
-static struct block_search_result try_memalloc_existing ( size_t query, struct block_header* block ) {
+static struct block_search_result try_memalloc_existing(size_t query, struct block_header* block) {
+  const size_t capacity = aligned_capacity(query);
+  if (capacity == 0) return (struct block_search_result) {BSR_CORRUPTED, NULL};
+
+  const struct block_search_result result = find_good_or_last(block, capacity);
+  if (result.type == BSR_FOUND_GOOD_BLOCK) {
+    split_if_too_big(result.block, capacity);
+    result.block->is_free = false;
+  }
+  return result;
 }
 
 static struct block_header* grow_heap( struct block_header* restrict last, size_t query ) {
@@ -146,9 +174,9 @@ static struct block_header* block_get_header(void* contents) {
   return (struct block_header*) (((uint8_t*)contents)-offsetof(struct block_header, contents));
 }
 
-void _free( void* mem ) {
-  if (!mem) return ;
-  struct block_header* header = block_get_header( mem );
+void _free(void* mem) {
+  if (mem == NULL) return;
+  struct block_header* const header = block_get_header(mem);
   header->is_free = true;
-
+  merge_free_neighbors(header);
 }
