@@ -17,7 +17,7 @@ static struct block_header* init_heap(void) {
 
 static uint8_t* allocate(size_t size) {
   uint8_t* const data = _malloc(size);
-  if (data == NULL) err("Allocation of %zu bytes failed\n", size);
+  if (data == NULL) err("Allocation failed\n");
   if ((uintptr_t) data % BLOCK_ALIGN != 0) err("Unaligned allocation\n");
   return data;
 }
@@ -93,7 +93,7 @@ static void test_contiguous_growth(void) {
 static uint8_t* reserve_region(void* address) {
   uint8_t* const region = mmap(address, REGION_MIN_SIZE, PROT_READ | PROT_WRITE,
                                MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED_NOREPLACE, -1, 0);
-  if (region != address) err("Cannot reserve region at %p\n", address);
+  if (region != address) err("Cannot reserve region at the requested address\n");
   return region;
 }
 
@@ -124,7 +124,7 @@ static void expect_allocation_failure(size_t size) {
   void* const data = _malloc(size);
   if (data != NULL) {
     _free(data);
-    err("Unexpected allocation of %zu bytes\n", size);
+    err("Allocation unexpectedly succeeded\n");
   }
 }
 
