@@ -57,16 +57,14 @@ static struct region alloc_region  ( void const * addr, size_t query ) {
   return (struct region) {.addr = mapped, .size = length, .extends = mapped == addr};
 }
 
-static void* block_after( struct block_header const* block )         ;
+static struct block_header* heap_head;
 
-void* heap_init( size_t initial ) {
-  const struct region region = alloc_region( HEAP_START, initial );
-  if ( region_is_invalid(&region) ) return NULL;
+void* heap_init(size_t initial) {
+  const struct region region = alloc_region(HEAP_START, initial);
+  if (region_is_invalid(&region)) return NULL;
 
-  return region.addr;
-}
-
-void heap_term( ) {
+  heap_head = region.addr;
+  return heap_head;
 }
 
 #define BLOCK_MIN_CAPACITY (2 * BLOCK_ALIGN)
@@ -104,6 +102,19 @@ static bool blocks_continuous (
                                struct block_header const* fst,
                                struct block_header const* snd ) {
   return (void*)snd == block_after(fst);
+}
+
+void heap_term(void) {
+  while (heap_head != NULL) {
+    struct block_header* const start = heap_head;
+    size_t length = size_from_capacity(start->capacity).bytes;
+    while (heap_head->next != NULL && blocks_continuous(heap_head, heap_head->next)) {
+      heap_head = heap_head->next;
+      length += size_from_capacity(heap_head->capacity).bytes;
+    }
+    heap_head = heap_head->next;
+    munmap(start, length);
+  }
 }
 
 static bool mergeable(struct block_header const* restrict fst, struct block_header const* restrict snd) {
@@ -158,16 +169,27 @@ static struct block_search_result try_memalloc_existing(size_t query, struct blo
   return result;
 }
 
-static struct block_header* grow_heap( struct block_header* restrict last, size_t query ) {
+static struct block_header* grow_heap(struct block_header* restrict last, size_t query) {
+  const struct region region = alloc_region(block_after(last), query);
+  if (region_is_invalid(&region)) return NULL;
+
+  last->next = region.addr;
+  return try_merge_with_next(last) ? last : last->next;
 }
 
-static struct block_header* memalloc( size_t query, struct block_header* heap_start) {
+static struct block_header* memalloc(size_t query, struct block_header* heap_start) {
+  struct block_search_result result = try_memalloc_existing(query, heap_start);
+  if (result.type == BSR_REACHED_END_NOT_FOUND) {
+    struct block_header* const block = grow_heap(result.block, query);
+    if (block == NULL) return NULL;
+    result = try_memalloc_existing(query, block);
+  }
+  return result.type == BSR_FOUND_GOOD_BLOCK ? result.block : NULL;
 }
 
-void* _malloc( size_t query ) {
-  struct block_header* const addr = memalloc( query, (struct block_header*) HEAP_START );
-  if (addr) return addr->contents;
-  else return NULL;
+void* _malloc(size_t query) {
+  struct block_header* const block = memalloc(query, heap_head);
+  return block == NULL ? NULL : block->contents;
 }
 
 static struct block_header* block_get_header(void* contents) {
