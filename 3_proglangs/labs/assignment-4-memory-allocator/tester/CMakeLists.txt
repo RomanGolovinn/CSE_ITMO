@@ -1,3 +1,5 @@
+add_compile_options(-UNDEBUG)
+
 file(GLOB_RECURSE common_sources CONFIGURE_DEPENDS
     src/*.c
     src/*.h
@@ -22,7 +24,9 @@ foreach(test_source IN LISTS test_sources)
     add_test(NAME test_${name} COMMAND test_${name})
 endforeach()
 
+add_test(NAME test_allocator COMMAND memalloc_exe)
+
 set(CMAKE_CTEST_ARGUMENTS --output-junit ${PROJECT_SOURCE_DIR}/report.xml --output-on-failure -C $<CONFIG>)
 add_custom_target(check
     COMMAND ${CMAKE_CTEST_COMMAND} ${CMAKE_CTEST_ARGUMENTS}
-    DEPENDS ${test_targets})
+    DEPENDS ${test_targets} memalloc_exe)

@@ -1,23 +1,24 @@
 #define _DEFAULT_SOURCE
 
-#include <assert.h>
-#include <stdio.h>
-#include <stdlib.h>
+#include <stdbool.h>
+#include <stddef.h>
+#include <stdint.h>
+#include <sys/mman.h>
 #include <unistd.h>
 
-#include "mem_internals.h"
 #include "mem.h"
+#include "mem_internals.h"
 #include "util.h"
 
-void debug_block(struct block_header* b, const char* fmt, ... );
-void debug(const char* fmt, ... );
+extern inline block_size size_from_capacity(block_capacity cap);
+extern inline block_capacity capacity_from_size(block_size sz);
+extern inline bool region_is_invalid(const struct region* r);
 
-extern inline block_size size_from_capacity( block_capacity cap );
-extern inline block_capacity capacity_from_size( block_size sz );
+static bool block_is_big_enough(size_t query, const struct block_header* block) {
+  return block->capacity.bytes >= query;
+}
 
-static bool block_is_big_enough( size_t query, struct block_header* block ) { return block->capacity.bytes >= query; }
-
-static void block_init( void* restrict addr, block_size block_sz, void* restrict next ) {
+static void block_init(void* restrict addr, block_size block_sz, void* restrict next) {
   *((struct block_header*)addr) = (struct block_header) {
     .next = next,
     .capacity = capacity_from_size(block_sz),
@@ -25,24 +26,22 @@ static void block_init( void* restrict addr, block_size block_sz, void* restrict
   };
 }
 
-static size_t region_actual_size( size_t query ) {
-  const size_t page_size = (size_t) getpagesize();
-  const size_t size = size_max(query, REGION_MIN_SIZE);
-  const size_t remainder = size % page_size;
-  const size_t padding = remainder == 0 ? 0 : page_size - remainder;
+static size_t align_up(size_t size, size_t alignment) {
+  const size_t remainder = size % alignment;
+  const size_t padding = remainder == 0 ? 0 : alignment - remainder;
   if (size > SIZE_MAX - padding) return 0;
   return size + padding;
 }
 
-extern inline bool region_is_invalid( const struct region* r );
-
-
-
-static void* map_pages(void const* addr, size_t length, int additional_flags) {
-  return mmap( (void*) addr, length, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | additional_flags , -1, 0 );
+static size_t region_actual_size(size_t query) {
+  return align_up(size_max(query, REGION_MIN_SIZE), (size_t) getpagesize());
 }
 
-static struct region alloc_region  ( void const * addr, size_t query ) {
+static void* map_pages(void const* addr, size_t length, int additional_flags) {
+  return mmap((void*) addr, length, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | additional_flags, -1, 0);
+}
+
+static struct region alloc_region(const void* addr, size_t query) {
   const size_t header_size = offsetof(struct block_header, contents);
   if (query > SIZE_MAX - header_size) return REGION_INVALID;
 
@@ -59,10 +58,11 @@ static struct region alloc_region  ( void const * addr, size_t query ) {
 
 static struct block_header* heap_head;
 
-void* heap_init(size_t initial) {
-  const struct region region = alloc_region(HEAP_START, initial);
+void* heap_init(size_t initial_size) {
+  const struct region region = alloc_region(HEAP_START, initial_size);
   if (region_is_invalid(&region)) return NULL;
 
+  if (heap_head != NULL && heap_head != region.addr) heap_term();
   heap_head = region.addr;
   return heap_head;
 }
@@ -70,11 +70,7 @@ void* heap_init(size_t initial) {
 #define BLOCK_MIN_CAPACITY (2 * BLOCK_ALIGN)
 
 static size_t aligned_capacity(size_t query) {
-  const size_t capacity = size_max(query, BLOCK_MIN_CAPACITY);
-  const size_t remainder = capacity % BLOCK_ALIGN;
-  const size_t padding = remainder == 0 ? 0 : BLOCK_ALIGN - remainder;
-  if (capacity > SIZE_MAX - padding) return 0;
-  return capacity + padding;
+  return align_up(size_max(query, BLOCK_MIN_CAPACITY), BLOCK_ALIGN);
 }
 
 static bool block_splittable(struct block_header const* block, size_t capacity) {
@@ -84,7 +80,7 @@ static bool block_splittable(struct block_header const* block, size_t capacity) 
   return block->capacity.bytes - capacity >= min_tail_size;
 }
 
-static bool split_if_too_big( struct block_header* block, size_t query ) {
+static bool split_if_too_big(struct block_header* block, size_t query) {
   const size_t capacity = aligned_capacity(query);
   if (capacity == 0 || !block_splittable(block, capacity)) return false;
 
@@ -95,13 +91,12 @@ static bool split_if_too_big( struct block_header* block, size_t query ) {
   return true;
 }
 
-static void* block_after( struct block_header const* block )              {
-  return  (void*) (block->contents + block->capacity.bytes);
+static const void* block_after(const struct block_header* block) {
+  return block->contents + block->capacity.bytes;
 }
-static bool blocks_continuous (
-                               struct block_header const* fst,
-                               struct block_header const* snd ) {
-  return (void*)snd == block_after(fst);
+
+static bool blocks_continuous(const struct block_header* fst, const struct block_header* snd) {
+  return snd == block_after(fst);
 }
 
 void heap_term(void) {
@@ -112,16 +107,18 @@ void heap_term(void) {
       heap_head = heap_head->next;
       length += size_from_capacity(heap_head->capacity).bytes;
     }
-    heap_head = heap_head->next;
-    munmap(start, length);
+    struct block_header* const next = heap_head->next;
+    if (munmap(start, length) != 0) err("Cannot release heap region\n");
+    heap_head = next;
   }
 }
 
 static bool mergeable(struct block_header const* restrict fst, struct block_header const* restrict snd) {
-  return fst->is_free && snd->is_free && blocks_continuous( fst, snd ) ;
+  if (!fst->is_free || !snd->is_free) return false;
+  return blocks_continuous(fst, snd);
 }
 
-static bool try_merge_with_next( struct block_header* block ) {
+static bool try_merge_with_next(struct block_header* block) {
   const struct block_header* const next = block->next;
   if (next == NULL || !mergeable(block, next)) return false;
 
@@ -193,7 +190,7 @@ void* _malloc(size_t query) {
 }
 
 static struct block_header* block_get_header(void* contents) {
-  return (struct block_header*) (((uint8_t*)contents)-offsetof(struct block_header, contents));
+  return (struct block_header*) ((uint8_t*) contents - offsetof(struct block_header, contents));
 }
 
 void _free(void* mem) {
