@@ -69,13 +69,32 @@ void* heap_init( size_t initial ) {
 void heap_term( ) {
 }
 
-#define BLOCK_MIN_CAPACITY 24
+#define BLOCK_MIN_CAPACITY (2 * BLOCK_ALIGN)
 
-static bool block_splittable( struct block_header* restrict block, size_t query) {
-  return block-> is_free && query + offsetof( struct block_header, contents ) + BLOCK_MIN_CAPACITY <= block->capacity.bytes;
+static size_t aligned_capacity(size_t query) {
+  const size_t capacity = size_max(query, BLOCK_MIN_CAPACITY);
+  const size_t remainder = capacity % BLOCK_ALIGN;
+  const size_t padding = remainder == 0 ? 0 : BLOCK_ALIGN - remainder;
+  if (capacity > SIZE_MAX - padding) return 0;
+  return capacity + padding;
+}
+
+static bool block_splittable(struct block_header const* block, size_t capacity) {
+  if (!block->is_free || block->capacity.bytes < capacity) return false;
+
+  const size_t min_tail_size = offsetof(struct block_header, contents) + BLOCK_MIN_CAPACITY;
+  return block->capacity.bytes - capacity >= min_tail_size;
 }
 
 static bool split_if_too_big( struct block_header* block, size_t query ) {
+  const size_t capacity = aligned_capacity(query);
+  if (capacity == 0 || !block_splittable(block, capacity)) return false;
+
+  struct block_header* const tail = (void*) (block->contents + capacity);
+  block_init(tail, (block_size) {block->capacity.bytes - capacity}, block->next);
+  block->capacity.bytes = capacity;
+  block->next = tail;
+  return true;
 }
 
 static void* block_after( struct block_header const* block )              {
@@ -92,6 +111,12 @@ static bool mergeable(struct block_header const* restrict fst, struct block_head
 }
 
 static bool try_merge_with_next( struct block_header* block ) {
+  const struct block_header* const next = block->next;
+  if (next == NULL || !mergeable(block, next)) return false;
+
+  block->capacity.bytes += size_from_capacity(next->capacity).bytes;
+  block->next = next->next;
+  return true;
 }
 
 struct block_search_result {
