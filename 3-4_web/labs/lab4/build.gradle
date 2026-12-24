@@ -1,0 +1,31 @@
+plugins {
+    id 'war'
+}
+
+group = 'ru.itmo'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly 'jakarta.servlet:jakarta.servlet-api:6.0.0'
+    implementation 'org.springframework:spring-webmvc:6.2.19'
+    implementation 'org.thymeleaf:thymeleaf-spring6:3.1.7.RELEASE'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+
+tasks.register('modelTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'ru.itmo.lab4.ModelTest'
+}
+
+test {
+    dependsOn modelTest
+    failOnNoDiscoveredTests = false
+}

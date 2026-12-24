@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Проверка точки · ЛР №4</title>
+    <link rel="stylesheet" th:href="@{/static/style.css(v=2)}">
+    <script defer th:src="@{/static/points.js(v=2)}"></script>
+</head>
+<body>
+<header th:replace="~{statistics :: header}"></header>
+<main>
+    <section>
+        <div class="section-heading">
+            <h2>Область попадания</h2>
+            <a th:href="@{/}">Общая статистика</a>
+        </div>
+        <svg id="graph" viewBox="-340 -250 680 500" aria-label="Координатная плоскость">
+            <!-- Единица равна 40 пикселям, ось Y в SVG направлена вниз. -->
+            <path id="area" d="M-20 0 H0 V-40 L40 0 A40 40 0 0 1 0 40 H-20 Z" fill="#3399e8"/>
+            <path d="M-320 0 H320 l-9 -4 m9 4 l-9 4 M0 230 V-230 l-4 9 m4 -9 l4 9"
+                  stroke="#111" fill="none"/>
+            <text x="327" y="5">x</text><text x="8" y="-232">y</text>
+            <text x="-16" y="18">0</text>
+            <g th:each="label, i : ${ {'−R','−R/2','R/2','R'} }" th:attr="data-factor=${ {-1,-0.5,0.5,1}[i.index] }">
+                <g class="x-mark">
+                    <path d="M0 -4 V4" stroke="#111"/>
+                    <text y="-10" text-anchor="middle" th:text="${label}"></text>
+                </g>
+                <g class="y-mark">
+                    <path d="M-4 0 H4" stroke="#111"/>
+                    <text x="10" y="5" th:text="${label}"></text>
+                </g>
+            </g>
+            <circle th:each="p : ${points}" th:attr="cx=${40*p.x}, cy=${-40*p.y}"
+                    r="5" stroke="#111" th:class="${p.hit} ? 'result-hit' : 'result-miss'">
+                <title th:text="|(${p.x}; ${p.y}), R = ${p.r}|"></title>
+            </circle>
+        </svg>
+        <p id="hint" class="form-message" role="status"></p>
+        <p class="hint">Выберите R и нажмите на график. Зелёный — попадание, красный — промах.
+            Цвет каждой точки соответствует радиусу, с которым её проверяли.</p>
+    </section>
+    <section>
+        <h2>Проверка точки</h2>
+        <form method="post" th:action="@{/points}" id="pointForm">
+            <input type="hidden" name="source" value="form">
+            <fieldset class="form-row">
+                <legend>X:</legend>
+                <input type="hidden" name="x" id="x">
+                <div class="choice-group" id="xs">
+                    <button type="button" th:each="v : ${ {'-2','-1.5','-1','-0.5','0','0.5','1','1.5','2'} }"
+                            th:value="${v}" th:text="${v}" aria-pressed="false"></button>
+                </div>
+            </fieldset>
+            <div class="form-row">
+                <label for="y">Y:</label>
+                <input id="y" type="text" name="y" inputmode="decimal" placeholder="−3 < Y < 3" autocomplete="off">
+            </div>
+            <fieldset class="form-row">
+                <legend>R:</legend>
+                <input type="hidden" name="r" id="r" th:value="${radius}">
+                <div class="choice-group" id="rs">
+                    <button type="button" th:each="v : ${#numbers.sequence(1,5)}" th:value="${v}"
+                            th:text="${v}" th:attr="aria-pressed=${v == radius}"></button>
+                </div>
+            </fieldset>
+            <button class="primary" type="submit">Проверить точку</button>
+            <p id="error" role="alert" class="form-message error" th:text="${error}"></p>
+        </form>
+    </section>
+    <section>
+        <h2>Результаты проверок</h2>
+        <div class="table-container">
+            <table id="resultsTable">
+                <thead><tr><th>X</th><th>Y</th><th>R</th><th>Результат</th></tr></thead>
+                <tbody>
+                <tr class="empty-row" th:if="${points.isEmpty()}">
+                    <td colspan="4">История проверок пуста.</td>
+                </tr>
+                <tr th:each="p : ${points}">
+                    <td th:text="${p.x}"></td><td th:text="${p.y}"></td><td th:text="${p.r}"></td>
+                    <td th:class="${p.hit} ? 'result-hit' : 'result-miss'" th:text="${p.hit} ? 'Попадание' : 'Промах'"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<footer th:replace="~{statistics :: footer}"></footer>
+</body>
+</html>

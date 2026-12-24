@@ -1,0 +1,50 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #fff; color: #111; font: 16px/1.5 Arial, Helvetica, sans-serif; }
+.header { width: 100%; padding: 25px 40px 20px; text-align: center; border-bottom: 1px solid #eee; }
+.header h1 { margin: 0 0 12px; font-family: fantasy; font-size: 32px; }
+.student-info { margin: 0; color: #333; font-size: 15px; }
+.student-info span { font-weight: bold; }
+main { width: 100%; padding: 25px 20px 50px; }
+main > section { width: 680px; max-width: 100%; margin: 0 auto 30px; }
+h2 { margin: 0 0 12px; font-size: 20px; font-weight: 400; }
+.section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 12px; }
+.section-heading a { margin-bottom: 12px; font-size: 14px; color: #555; }
+#graph { display: block; width: 100%; height: auto; aspect-ratio: 680 / 500; border: 1px solid #bdbdbd; background: #fff; fill: #111; font: 15px Arial, sans-serif; cursor: crosshair; }
+#graph.small-radius text { font-size: 12px; }
+#graph.small-radius [data-factor="-1"] .x-mark text { text-anchor: end; }
+#graph.small-radius [data-factor="1"] .x-mark text { text-anchor: start; }
+#graph.small-radius .y-mark text { transform: translateY(-6px); }
+.form-row { margin: 0 0 30px; padding: 0; border: 0; min-width: 0; }
+.form-row > label { display: inline-block; width: 45px; }
+.form-row legend { padding: 0; }
+.form-row input[type="text"] { width: 220px; max-width: calc(100% - 55px); height: 36px; padding: 6px 8px; border: 1px solid #bdbdbd; border-radius: 2px; background: #fff; color: #111; font: inherit; }
+.form-row input[type="text"]:focus { border-color: #777; }
+.choice-group, .actions { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.choice-group { margin-left: 45px; min-height: 36px; }
+button, .button { padding: 8px 18px; border: 1px solid #888; border-radius: 2px; background: #eee; color: #111; font: 15px Arial, Helvetica, sans-serif; cursor: pointer; text-decoration: none; }
+button:hover, .button:hover { background: #e2e2e2; }
+button[aria-pressed="true"] { border-color: #555; background: #d5d5d5; font-weight: bold; }
+.form-message { min-height: 22px; margin: 10px 0 0; font-size: 15px; }
+.result-hit { color: #198754; fill: #198754; font-weight: bold; }
+.result-miss, .error { color: #c62828; fill: #c62828; font-weight: bold; }
+.hint { color: #555; font-size: 14px; }
+.table-container { width: 100%; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; font-size: 14px; }
+th, td { padding: 8px 10px; border: 1px solid #bdbdbd; text-align: center; }
+th { background: #eee; font-weight: 400; }
+tbody tr:nth-child(even) { background: #fafafa; }
+tbody tr:hover { background: #f1f1f1; }
+.empty-row td { color: #777; font-style: italic; }
+#overlay:not([hidden]) { position: fixed; inset: 0; background: #0005; display: grid; place-items: center; padding: 16px; overflow: auto; }
+#overlay form { max-width: 420px; padding: 20px; background: #fff; border: 1px solid #888; }
+.danger { color: #c62828; }
+.footer { padding: 20px; border-top: 1px solid #eee; text-align: center; color: #777; font-size: 14px; }
+@media (max-width: 720px) {
+    .header { padding-right: 15px; padding-left: 15px; }
+    main { padding-right: 10px; padding-left: 10px; }
+    main > section { width: 100%; }
+    .header h1 { font-size: 25px; }
+    .choice-group { gap: 6px; }
+    .choice-group button { padding: 8px 10px; min-width: 44px; }
+    .stats th { padding: 8px 4px; }
+}

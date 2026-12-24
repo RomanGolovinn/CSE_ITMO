@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Статистика · ЛР №4</title>
+    <link rel="stylesheet" th:href="@{/static/style.css(v=2)}">
+</head>
+<body>
+<header class="header" th:fragment="header">
+    <h1>Лабораторная работа №4</h1>
+    <p class="student-info">
+        ФИО: <span>Головин Роман Евгеньевич</span>
+        &nbsp; | &nbsp;
+        Группа:&nbsp;<span>P3216</span>
+        &nbsp; | &nbsp;
+        Вариант:&nbsp;<span>87567</span>
+    </p>
+</header>
+<main>
+    <section>
+        <h2>Общая статистика</h2>
+        <table class="stats">
+            <thead><tr><th>Всего точек</th><th>Попадания</th><th>Промахи</th></tr></thead>
+            <tbody>
+            <tr>
+                <td th:text="${stats.total}"></td>
+                <td class="result-hit" th:text="${stats.hits}"></td>
+                <td class="result-miss" th:text="${stats.misses}"></td>
+            </tr>
+            </tbody>
+        </table>
+        <p>Последняя очистка: <span th:text="${stats.lastClear}"></span></p>
+        <div class="actions">
+            <a class="button" th:href="@{/points}">Проверить точку</a>
+            <button type="button" id="open">Очистить историю</button>
+        </div>
+    </section>
+</main>
+<footer class="footer" th:fragment="footer">Веб-программирование · Лабораторная работа&nbsp;№4</footer>
+<div id="overlay" hidden>
+    <form method="post" th:action="@{/clear}" role="dialog" aria-modal="true" aria-labelledby="title">
+        <h2 id="title">Удалить все точки?</h2>
+        <p>История очистится для всех пользователей. Отменить это действие нельзя.</p>
+        <div class="actions">
+            <button type="button" id="cancel">Отмена</button>
+            <button type="submit" class="danger">Удалить все</button>
+        </div>
+    </form>
+</div>
+<script>
+    const overlay = document.querySelector('#overlay');
+    const openButton = document.querySelector('#open');
+    const cancelButton = document.querySelector('#cancel');
+
+    function showModal(visible) {
+        overlay.hidden = !visible;
+        document.querySelector('main').inert = visible;
+        if (visible) cancelButton.focus();
+        else openButton.focus();
+    }
+
+    openButton.onclick = () => showModal(true);
+    cancelButton.onclick = () => showModal(false);
+    overlay.onclick = event => {
+        if (event.target === overlay) showModal(false);
+    };
+    document.addEventListener('keydown', event => {
+        if (!overlay.hidden && event.key === 'Escape') showModal(false);
+    });
+</script>
+</body>
+</html>
